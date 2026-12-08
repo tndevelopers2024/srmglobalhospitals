@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import type { Route } from "next";
 import { siteConfig } from "@/lib/site";
+import { openCookiePreferences } from "@/lib/consent";
 
 export default function SiteFooter() {
   const pathname = usePathname();
@@ -244,6 +245,32 @@ export default function SiteFooter() {
               </li>{" "}
             </ul>{" "}
           </div>{" "}
+          <div className="footer-col">
+            <h4>Legal &amp; Policies</h4>{" "}
+            <ul>
+              <li>
+                <Link href={"/privacy-policy" as Route}>Privacy Policy</Link>
+              </li>{" "}
+              <li>
+                <Link href={"/terms-and-conditions" as Route}>Terms &amp; Conditions</Link>
+              </li>{" "}
+              <li>
+                <Link href={"/cookie-policy" as Route}>Cookie Policy</Link>
+              </li>{" "}
+              <li>
+                <Link href={"/medical-disclaimer" as Route}>Medical Disclaimer</Link>
+              </li>{" "}
+              <li>
+                <button
+                  type="button"
+                  className="footer-link-btn"
+                  onClick={openCookiePreferences}
+                >
+                  Cookie Preferences
+                </button>
+              </li>{" "}
+            </ul>{" "}
+          </div>{" "}
         </div>{" "}
         <div
           className="footer-sticky-spacer"
@@ -252,7 +279,8 @@ export default function SiteFooter() {
         <div className="footer-bottom" ref={footerBottomRef}>
           <div>©️ 2026 SRM Global Hospitals (A part of SRM Group). All Rights Reserved.</div>{" "}
           <div className="footer-bottom-links">
-            <Link href="/contact-us">Policies &amp; Patient Information</Link>{" "}
+            <Link href={"/privacy-policy" as Route}>Privacy Policy</Link>{" "}
+            <Link href={"/medical-disclaimer" as Route}>Medical Disclaimer</Link>{" "}
             <a href="/sitemap.xml">Sitemap</a>{" "}
           </div>{" "}
         </div>{" "}

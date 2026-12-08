@@ -3,12 +3,15 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { FormPrivacyConsent, HealthcareNotice } from "@/components/compliance";
 
 export default function ArtBody() {
   const [activeTab, setActiveTab] = useState("hemo");
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const [isStickyVisible, setIsStickyVisible] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [hasConsented, setHasConsented] = useState(false);
+  const [consentError, setConsentError] = useState("");
 
   const heroRef = useRef<HTMLElement>(null);
   const trustRef = useRef<HTMLElement>(null);
@@ -69,6 +72,11 @@ export default function ArtBody() {
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!hasConsented) {
+      setConsentError("Please confirm your privacy consent before submitting.");
+      return;
+    }
+    setConsentError("");
     setFormSubmitted(true);
   };
 
@@ -465,7 +473,8 @@ export default function ArtBody() {
         </div>
       </div>
     </div>
-  </div>
+    <HealthcareNotice variant="testimonial" />
+        </div>
 </section>
 
       <section className="why-choose">
@@ -526,10 +535,22 @@ export default function ArtBody() {
                   ✓ Consultation Request Received. We will call you shortly.
                 </div>
               ) : (
-                <button type="submit" className="btn btn-gradient">
+                <>
+              <FormPrivacyConsent
+            variant="dark"
+            checked={hasConsented}
+            onChange={(checked) => {
+              setHasConsented(checked);
+              if (checked) setConsentError("");
+            }}
+            purpose="to contact you and coordinate your consultation request"
+            error={consentError}
+          />
+              <button type="submit" className="btn btn-gradient">
                   Book Appointment
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
                 </button>
+            </>
               )}
     </form>
   </div>
@@ -646,6 +667,12 @@ export default function ArtBody() {
       {/* ══════════════════════════════════════════════════════
            SECTION 14: STICKY CTA
            ══════════════════════════════════════════════════════ */}
+<div style={{ background: "var(--paper)", paddingBottom: "40px" }}>
+  <div className="container">
+    <HealthcareNotice variant="educational" />
+  </div>
+</div>
+
       <div className={`sticky-cta ${isStickyVisible ? "visible" : ""}`} id="stickyCta">
         <div className="container">
           <div className="sticky-cta-text">Institute of Renal Sciences <span>SRM Global Hospitals, Chennai</span></div>

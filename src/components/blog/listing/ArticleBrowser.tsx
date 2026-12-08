@@ -5,6 +5,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { type BlogPost, type Specialty } from "@/lib/blog-posts";
 import CardSection from "@/components/blog/listing/CardSection";
 import FilterBar, { type SortOrder } from "@/components/blog/listing/FilterBar";
+import { HealthcareNotice } from "@/components/compliance";
 
 const PAGE_SIZE = 12;
 
@@ -62,6 +63,7 @@ export default function ArticleBrowser({ posts, counts, children }: Props) {
           visibleCount={visibleCount}
           onLoadMore={() => setVisibleCount((c) => c + PAGE_SIZE)}
         />
+        <HealthcareNotice variant="educational" />
       </div>
     </>
   );

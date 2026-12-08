@@ -1,3 +1,5 @@
+import { HealthcareNotice } from "@/components/compliance";
+
 export default function FinancialGuidanceSection() {
   return (
     <section className="intl-section" id="financial-guidance" aria-label="Insurance, Cost, and Financial Guidance">
@@ -54,6 +56,7 @@ export default function FinancialGuidanceSection() {
             <p className="intl-finance-desc">Our dedicated international desk handles authorization letters, claim forms, and documentation so families focus on healing.</p>
           </div>
         </div>
+        <HealthcareNotice variant="educational" />
       </div>
     </section>
   );

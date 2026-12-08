@@ -55,6 +55,10 @@ const routeSettings: Record<string, RouteSetting> = {
   "/our-specialties": { priority: 0.9, changeFrequency: "weekly" },
   "/best-doctors": { priority: 0.9, changeFrequency: "weekly" },
   "/department": { priority: 0.9, changeFrequency: "weekly" },
+  "/privacy-policy": { priority: 0.4, changeFrequency: "yearly" },
+  "/terms-and-conditions": { priority: 0.4, changeFrequency: "yearly" },
+  "/medical-disclaimer": { priority: 0.4, changeFrequency: "yearly" },
+  "/cookie-policy": { priority: 0.4, changeFrequency: "yearly" },
 };
 
 /** Paths that exist but should never be indexed (thank-you pages, previews…). */

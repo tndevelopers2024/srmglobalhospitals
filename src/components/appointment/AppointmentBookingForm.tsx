@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, FormEvent, ChangeEvent } from "react";
+import { FormPrivacyConsent } from "@/components/compliance";
 
 // Exact 29 specialties from original page dropdown
 const SPECIALTIES = [
@@ -45,6 +46,8 @@ export default function AppointmentBookingForm() {
     appointment_date: "",
   });
 
+  const [hasConsented, setHasConsented] = useState(false);
+  const [consentError, setConsentError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedData, setSubmittedData] = useState<{
     name: string;
@@ -68,6 +71,11 @@ export default function AppointmentBookingForm() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!hasConsented) {
+      setConsentError("Please confirm your privacy consent before submitting.");
+      return;
+    }
+    setConsentError("");
     setIsSubmitting(true);
 
     try {
@@ -118,6 +126,8 @@ export default function AppointmentBookingForm() {
 
   const handleReset = () => {
     setSubmittedData(null);
+    setHasConsented(false);
+    setConsentError("");
     setFormData({
       name: "",
       email: "",
@@ -326,6 +336,16 @@ export default function AppointmentBookingForm() {
                 />
               </div>
             </div>
+
+            <FormPrivacyConsent
+              checked={hasConsented}
+              onChange={(checked) => {
+                setHasConsented(checked);
+                if (checked) setConsentError("");
+              }}
+              purpose="to coordinate your requested outpatient appointment"
+              error={consentError}
+            />
 
             <div className="appointment-submit-row">
               <button

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { FormPrivacyConsent } from "@/components/compliance";
 
 export default function InternationalDeskInquiry() {
   const [formData, setFormData] = useState({
@@ -11,10 +12,17 @@ export default function InternationalDeskInquiry() {
     specialty: "General Inquiry",
     message: "",
   });
+  const [hasConsented, setHasConsented] = useState(false);
+  const [consentError, setConsentError] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!hasConsented) {
+      setConsentError("Please confirm your privacy consent before submitting.");
+      return;
+    }
+    setConsentError("");
     setSubmitted(true);
   };
 
@@ -270,6 +278,16 @@ export default function InternationalDeskInquiry() {
                         }}
                       />
                     </div>
+
+                    <FormPrivacyConsent
+                      checked={hasConsented}
+                      onChange={(checked) => {
+                        setHasConsented(checked);
+                        if (checked) setConsentError("");
+                      }}
+                      purpose="to respond to your international patient enquiry and arrange consultation or travel coordination"
+                      error={consentError}
+                    />
 
                     <button type="submit" className="intl-btn-primary" style={{ width: "100%", marginTop: "8px" }}>
                       Request a Callback from Our International Desk

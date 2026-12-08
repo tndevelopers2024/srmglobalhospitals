@@ -5,6 +5,7 @@ import type { Route } from "next";
 import { createMetadata } from "@/lib/seo";
 import { breadcrumbSchema, jsonLdScriptProps } from "@/lib/structured-data";
 import { HeaderTop, SiteHeader, SiteFooter } from "@/components/layout";
+import { HealthcareNotice } from "@/components/compliance";
 
 export const metadata = createMetadata({
   title: "Clinical Excellence | SRM Global Hospitals Chennai",
@@ -199,6 +200,7 @@ export default function ClinicalExcellencePage() {
                 </div>
               ))}
             </div>
+            <HealthcareNotice variant="educational" />
           </div>
         </section>
       </main>

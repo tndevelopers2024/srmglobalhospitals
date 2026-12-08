@@ -39,7 +39,7 @@ export default function RecognitionExcellenceSection() {
               </svg>
             </div>
             <h3 className="intl-recognition-title">Testing &amp; Calibration Laboratories</h3>
-            <p className="intl-recognition-desc">Standardized diagnostic systems and calibration protocols to guarantee 100% test precision.</p>
+            <p className="intl-recognition-desc">Standardized diagnostic systems and calibration protocols to support reliable diagnostic precision.</p>
           </div>
 
           <div className="intl-recognition-card">

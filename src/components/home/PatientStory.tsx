@@ -1,3 +1,5 @@
+import { HealthcareNotice } from "@/components/compliance";
+
 export default function PatientStory() {
   return (
     <section id="stories" className="section-mist reveal">
@@ -16,6 +18,7 @@ export default function PatientStory() {
                 <span>Treated at Centre of Excellence in Cardiac Sciences · Chennai</span>{" "}
               </div>{" "}
             </div>{" "}
+            <HealthcareNotice variant="testimonial" />
 
           </div>{" "}
         </div>{" "}

@@ -3,10 +3,13 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { FormPrivacyConsent, HealthcareNotice } from "@/components/compliance";
 
 export default function ArtBody() {
   const [isStickyVisible, setIsStickyVisible] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [hasConsented, setHasConsented] = useState(false);
+  const [consentError, setConsentError] = useState("");
 
   const heroRef = useRef<HTMLElement>(null);
 
@@ -68,6 +71,11 @@ export default function ArtBody() {
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!hasConsented) {
+      setConsentError("Please confirm your privacy consent before submitting.");
+      return;
+    }
+    setConsentError("");
     setFormSubmitted(true);
   };
 
@@ -398,7 +406,11 @@ export default function ArtBody() {
             type="button"
             className="btn-primary"
             style={{ marginTop: "20px" }}
-            onClick={() => setFormSubmitted(false)}
+            onClick={() => {
+                  setFormSubmitted(false);
+                  setHasConsented(false);
+                  setConsentError("");
+                }}
           >
             Book Another Appointment
           </button>
@@ -419,7 +431,16 @@ export default function ArtBody() {
           <div className="form-group">
             <textarea placeholder="Your Message (optional)"></textarea>
           </div>
-          <button type="submit" className="btn-primary">
+          <FormPrivacyConsent
+          checked={hasConsented}
+          onChange={(checked) => {
+            setHasConsented(checked);
+            if (checked) setConsentError("");
+          }}
+          purpose="to contact you and coordinate your requested appointment"
+          error={consentError}
+        />
+        <button type="submit" className="btn-primary">
             Submit Appointment Request
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
@@ -492,6 +513,12 @@ export default function ArtBody() {
 {/*  ════════════════════════════════════════════════
      10. STICKY CTA
      ════════════════════════════════════════════════  */}
+<div style={{ background: "var(--paper)", paddingBottom: "40px" }}>
+  <div className="wrap">
+    <HealthcareNotice variant="educational" />
+  </div>
+</div>
+
 <div className={`sticky-cta ${isStickyVisible ? "show" : ""}`} id="stickyCta">
   <div className="wrap">
     <div className="sticky-cta-text">Dealing with a pelvic floor or urinary concern?</div>

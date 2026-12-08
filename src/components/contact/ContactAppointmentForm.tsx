@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useId, FormEvent } from "react";
+import { FormPrivacyConsent } from "@/components/compliance";
 
 const SPECIALTIES = [
   "Aesthetic and Plastic Surgery",
@@ -43,6 +44,8 @@ export default function ContactAppointmentForm() {
     doctor: "",
     appdate: "",
   });
+  const [hasConsented, setHasConsented] = useState(false);
+  const [consentError, setConsentError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -51,6 +54,11 @@ export default function ContactAppointmentForm() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!hasConsented) {
+      setConsentError("Please confirm your privacy consent before submitting.");
+      return;
+    }
+    setConsentError("");
     setIsSubmitting(true);
 
     try {
@@ -108,6 +116,8 @@ export default function ContactAppointmentForm() {
               type="button"
               onClick={() => {
                 setIsSubmitted(false);
+                setHasConsented(false);
+                setConsentError("");
                 setFormData({
                   name: "",
                   email: "",
@@ -242,6 +252,16 @@ export default function ContactAppointmentForm() {
               onChange={(e) => setFormData({ ...formData, appdate: e.target.value })}
             />
           </div>
+
+          <FormPrivacyConsent
+            checked={hasConsented}
+            onChange={(checked) => {
+              setHasConsented(checked);
+              if (checked) setConsentError("");
+            }}
+            purpose="to contact you and coordinate your appointment request"
+            error={consentError}
+          />
 
           {/* Submit Action */}
           <div className="contact-form-actions">

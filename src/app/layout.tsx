@@ -1,10 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Analytics } from "@vercel/analytics/react";
 import "@/styles/shadcn.css";
 import "@/styles/globals.css";
+import "@/styles/compliance.css";
 
 import { siteConfig } from "@/lib/site";
 import { WhatsAppFloatingButton } from "@/components/layout";
+import {
+  ConsentAwareAnalytics,
+  CookieConsentManager,
+} from "@/components/compliance";
 import {
   jsonLdScriptProps,
   organizationSchema,
@@ -84,11 +88,12 @@ export default function RootLayout({
       <body suppressHydrationWarning>
         {children}
         <WhatsAppFloatingButton />
+        <CookieConsentManager />
         <script
           type="application/ld+json"
           {...jsonLdScriptProps([organizationSchema(), webSiteSchema()])}
         />
-        <Analytics />
+        <ConsentAwareAnalytics />
       </body>
     </html>
   );

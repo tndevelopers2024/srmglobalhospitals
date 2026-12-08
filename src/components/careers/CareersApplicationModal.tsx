@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { JobItem } from "./CareersFilterAndJobs";
+import { FormPrivacyConsent } from "@/components/compliance";
 
 interface CareersApplicationModalProps {
   isOpen: boolean;
@@ -17,7 +18,8 @@ export default function CareersApplicationModal({
   selectedJob,
   inline = false,
 }: CareersApplicationModalProps) {
-  const [position, setPosition] = useState<string>(selectedJob?.title || "");
+  const [customPosition, setCustomPosition] = useState<string | null>(null);
+  const position = customPosition ?? selectedJob?.title ?? "";
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -26,24 +28,27 @@ export default function CareersApplicationModal({
   const [currentOrg, setCurrentOrg] = useState("");
   const [coverNote, setCoverNote] = useState("");
   const [fileName, setFileName] = useState<string | null>(null);
+  const [hasConsented, setHasConsented] = useState(false);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [applicationId, setApplicationId] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
 
-  useEffect(() => {
-    if (selectedJob) {
-      setPosition(selectedJob.title);
-    }
-  }, [selectedJob]);
+  const handleClose = useCallback(() => {
+    setIsSubmitted(false);
+    setHasConsented(false);
+    setErrorMsg("");
+    setCustomPosition(null);
+    onClose();
+  }, [onClose]);
 
   useEffect(() => {
     if (inline) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        onClose();
+        handleClose();
       }
     };
 
@@ -52,14 +57,12 @@ export default function CareersApplicationModal({
       window.addEventListener("keydown", handleKeyDown);
     } else {
       document.body.style.overflow = "unset";
-      setIsSubmitted(false);
-      setErrorMsg("");
     }
     return () => {
       document.body.style.overflow = "unset";
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen, onClose, inline]);
+  }, [isOpen, handleClose, inline]);
 
   if (!isOpen) return null;
 
@@ -73,6 +76,10 @@ export default function CareersApplicationModal({
     e.preventDefault();
     if (!position.trim() || !fullName.trim() || !email.trim() || !phone.trim()) {
       setErrorMsg("Please fill in the selected position, your name, email address, and mobile number.");
+      return;
+    }
+    if (!hasConsented) {
+      setErrorMsg("Please confirm your privacy consent before submitting your application.");
       return;
     }
 
@@ -90,7 +97,7 @@ export default function CareersApplicationModal({
   return (
     <div
       className={inline ? "careers-inline-application" : "careers-modal-overlay"}
-      onClick={inline ? undefined : onClose}
+      onClick={inline ? undefined : handleClose}
     >
       <div
         className={inline ? "careers-modal-dialog careers-inline-application-card" : "careers-modal-dialog"}
@@ -99,7 +106,7 @@ export default function CareersApplicationModal({
         {/* Close Button */}
         {!inline && <button
           type="button"
-          onClick={onClose}
+          onClick={handleClose}
           aria-label="Close dialog"
           style={{
             position: "absolute",
@@ -210,7 +217,14 @@ export default function CareersApplicationModal({
 
             <button
               type="button"
-              onClick={inline ? () => setIsSubmitted(false) : onClose}
+              onClick={
+                inline
+                  ? () => {
+                      setIsSubmitted(false);
+                      setHasConsented(false);
+                    }
+                  : handleClose
+              }
               className="careers-btn-primary"
               style={{ padding: "9px 28px", fontSize: "13px" }}
             >
@@ -316,7 +330,7 @@ export default function CareersApplicationModal({
                     required
                     placeholder="e.g. Marketing Executive / Duty Medical Officer"
                     value={position}
-                    onChange={(e) => setPosition(e.target.value)}
+                    onChange={(e) => setCustomPosition(e.target.value)}
                     className="careers-search-input"
                     style={{ height: "38px", padding: "6px 12px", fontSize: "13px", background: "#ffffff" }}
                   />
@@ -564,11 +578,23 @@ export default function CareersApplicationModal({
                 </div>
               </div>
 
+              <FormPrivacyConsent
+                checked={hasConsented}
+                onChange={(checked) => {
+                  setHasConsented(checked);
+                  if (checked && errorMsg.includes("privacy consent")) {
+                    setErrorMsg("");
+                  }
+                }}
+                purpose="to evaluate your recruitment application and contact you regarding hospital employment opportunities"
+                isCareer
+              />
+
               {/* Actions */}
               <div style={{ display: "flex", justifyContent: "flex-end", gap: "12px", paddingTop: "6px" }}>
                 {!inline && <button
                   type="button"
-                  onClick={onClose}
+                  onClick={handleClose}
                   className="careers-btn-secondary"
                   style={{ padding: "8px 22px", fontSize: "13.5px" }}
                 >
