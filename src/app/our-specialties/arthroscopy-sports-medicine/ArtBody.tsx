@@ -428,6 +428,15 @@ export default function ArtBody() {
           <a href="#appointment" className="btn-primary">Book Appointment</a>
         </div>
       </div>
+      <div className="doctor-card reveal">
+        <div className="doctor-photo"><Image src="/images/specialties/arthroscopy-sports-medicine/dr-gowtham-gandhi.png" alt="Dr. Gowtham Gandhi" width={400} height={400} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }} /></div>
+        <div className="doctor-info">
+          <h4>Dr. Gowtham Gandhi</h4>
+          <p className="doctor-qualification">MBBS MS DNB FIRJR MNAMS</p>
+          <p>Orthopaedic &amp; Robotic Surgeon</p>
+          <a href="#appointment" className="btn-primary">Book Appointment</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
