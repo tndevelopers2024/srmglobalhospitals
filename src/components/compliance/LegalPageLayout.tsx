@@ -64,7 +64,7 @@ export default function LegalPageLayout({
             <p className="legal-subtitle">{subtitle}</p>
             <div className="legal-meta-strip">
               <span>Entity: {siteConfig.legalName}</span>
-              <span>Status: Draft Pending Legal &amp; Management Sign-Off</span>
+              <span>Location: Kattankulathur, Tamil Nadu, India</span>
               <span>
                 Enquiries:{" "}
                 <a
@@ -74,16 +74,6 @@ export default function LegalPageLayout({
                   {siteConfig.contact.email}
                 </a>
               </span>
-            </div>
-
-            <div className="legal-draft-banner" role="note">
-              <strong>Draft Legal Notice — Requires Review &amp; Approval:</strong>{" "}
-              This document has been prepared as a compliance draft based on a
-              technical audit of the SRM Global Hospitals website. Items marked{" "}
-              <code>[CONFIRMATION REQUIRED]</code> contain operational, retention,
-              or designated officer details that must be verified and approved in
-              writing by hospital management and qualified Indian legal counsel
-              before formal publication.
             </div>
           </div>
         </header>

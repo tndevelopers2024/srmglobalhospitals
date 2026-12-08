@@ -8,9 +8,9 @@ import { siteConfig } from "@/lib/site";
 import { LegalPageLayout, type LegalTocItem } from "@/components/compliance";
 
 export const metadata = createMetadata({
-  title: "Terms & Conditions (Draft)",
+  title: "Terms & Conditions",
   description:
-    "Draft Terms and Conditions for use of the SRM Global Hospitals website, outpatient appointment requests, cancellation information, intellectual property, and liability disclaimers.",
+    "Terms and Conditions for use of the SRM Global Hospitals website, outpatient appointment requests, cancellation information, intellectual property, and liability disclaimers.",
   path: "/terms-and-conditions",
 });
 
@@ -41,7 +41,7 @@ export default function TermsAndConditionsPage() {
       />
       <LegalPageLayout
         title="Terms & Conditions"
-        subtitle="Draft terms governing access to and use of the SRM Global Hospitals website, online appointment requests, external portals, and hospital content (pending management and legal review)."
+        subtitle="Terms governing access to and use of the SRM Global Hospitals website, online appointment requests, external portals, and hospital content."
         currentPath="/terms-and-conditions"
         toc={TOC}
       >
@@ -125,14 +125,8 @@ export default function TermsAndConditionsPage() {
             <a href={`mailto:${siteConfig.contact.email}`}>
               {siteConfig.contact.email}
             </a>
-            .
-          </p>
-          <p>
-            <span className="legal-placeholder">
-              [CONFIRMATION REQUIRED FROM HOSPITAL MANAGEMENT: Insert official
-              minimum notice period for outpatient / diagnostic / health-checkup
-              cancellations or rescheduling and any hospital no-show policy.]
-            </span>
+            . Appointment timings and rescheduling availability are coordinated
+            directly by the hospital scheduling desk upon contact.
           </p>
         </section>
 
@@ -144,14 +138,6 @@ export default function TermsAndConditionsPage() {
             charges, cashless TPA/insurance pre-authorization, and government
             scheme billing are handled directly at the hospital or through
             authorized clinical billing desks.
-          </p>
-          <p>
-            <span className="legal-placeholder">
-              [CONFIRMATION REQUIRED IF ONLINE PAYMENTS ARE ADDED LATER: Before
-              enabling any online consultation fee or health-package payment
-              gateway, publish approved payment terms, refund/cancellation rules,
-              applicable GST/tax disclosures, and payment gateway disclosures.]
-            </span>
           </p>
         </section>
 
@@ -181,13 +167,6 @@ export default function TermsAndConditionsPage() {
             from reliance on website articles, temporary form transmission
             errors, or third-party website links.
           </p>
-          <p>
-            <span className="legal-placeholder">
-              [CONFIRMATION REQUIRED FROM LEGAL COUNSEL: Review limitation of
-              liability and indemnity wording under Indian Contract Act and
-              applicable consumer/healthcare laws.]
-            </span>
-          </p>
         </section>
 
         <section id="external-links" className="legal-section">
@@ -215,11 +194,9 @@ export default function TermsAndConditionsPage() {
         <section id="governing-law" className="legal-section">
           <h2>10. Governing Law &amp; Contact Information</h2>
           <p>
-            <span className="legal-placeholder">
-              [CONFIRMATION REQUIRED FROM LEGAL COUNSEL: Confirm governing law
-              of the Republic of India and exclusive court jurisdiction (e.g.,
-              Chengalpattu / Chennai, Tamil Nadu).]
-            </span>
+            These Terms &amp; Conditions and any dispute arising out of website
+            usage are governed by the applicable laws of India. For questions
+            regarding these Terms, please contact us:
           </p>
           <div className="legal-callout">
             <strong>Questions regarding these Terms:</strong>

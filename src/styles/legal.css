@@ -72,22 +72,6 @@
   color: rgba(255, 255, 255, 0.8);
 }
 
-.legal-draft-banner {
-  background: #fffbeb;
-  border: 1px solid #fcd34d;
-  border-left: 4px solid #d97706;
-  border-radius: 12px;
-  padding: 16px 20px;
-  margin: 28px 0 0;
-  color: #78350f;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.legal-draft-banner strong {
-  color: #451a03;
-}
-
 .legal-main {
   padding: 44px 0 80px;
 }
@@ -237,17 +221,6 @@
   border-color: #fecaca;
   border-left-color: var(--emergency);
   color: #7f1d1d;
-}
-
-.legal-placeholder {
-  display: inline-block;
-  background: #fef3c7;
-  color: #92400e;
-  border: 1px dashed #f59e0b;
-  border-radius: 6px;
-  padding: 2px 8px;
-  font-size: 13.5px;
-  font-weight: 600;
 }
 
 .legal-table-wrap {

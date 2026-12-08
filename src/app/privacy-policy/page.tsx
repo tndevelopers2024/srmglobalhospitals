@@ -1,37 +1,82 @@
 import "@/styles/legal.css";
 
-import Link from "next/link";
-import type { Route } from "next";
 import { createMetadata } from "@/lib/seo";
 import { breadcrumbSchema, jsonLdScriptProps } from "@/lib/structured-data";
-import { siteConfig } from "@/lib/site";
-import {
-  LegalPageLayout,
-  PrivacyRightsHelper,
-  type LegalTocItem,
-} from "@/components/compliance";
+import { LegalPageLayout, type LegalTocItem } from "@/components/compliance";
 
 export const metadata = createMetadata({
-  title: "Privacy Policy (Draft)",
+  title: "Privacy Policy",
   description:
-    "Draft Privacy Policy and DPDP Act, 2023 compliance framework for SRM Global Hospitals Pvt Ltd covering visitor data, patient appointment enquiries, third-party integrations, and data principal rights.",
+    "SRM Global Hospitals Website Policies, Terms & Conditions and FAQs covering online appointment policy, privacy policy, terms & conditions, frequently asked questions, and contact & grievance.",
   path: "/privacy-policy",
 });
 
 const TOC: LegalTocItem[] = [
-  { id: "overview", label: "1. Overview & Entity Details" },
-  { id: "data-distinction", label: "2. Visitor Data vs. Sensitive Patient Information" },
-  { id: "what-we-collect", label: "3. Information Collected Through This Website" },
-  { id: "purpose", label: "4. Purpose & Lawful Basis of Processing" },
-  { id: "storage-security", label: "5. Storage, Security & Breach Notification" },
-  { id: "third-parties", label: "6. Third-Party Services & External Portals" },
-  { id: "sharing", label: "7. Data Sharing & Disclosure" },
-  { id: "cookies", label: "8. Cookies & Tracking Technologies" },
-  { id: "retention", label: "9. Data Retention Practices" },
-  { id: "dpdp-rights", label: "10. Your Rights Under India's DPDP Act, 2023" },
-  { id: "children", label: "11. Children's Data & Parental Consent" },
-  { id: "patient-stories", label: "12. Patient Testimonials, Photos & Clinical Records" },
-  { id: "contact-grievance", label: "13. Privacy Enquiries & Grievance Contact" },
+  { id: "scope", label: "1. Scope" },
+  { id: "policy-statement", label: "2. Policy Statement" },
+  { id: "online-appointment-policy", label: "3. Online Appointment Policy" },
+  { id: "privacy-policy", label: "4. Privacy Policy" },
+  { id: "terms-and-conditions", label: "5. Terms & Conditions" },
+  { id: "frequently-asked-questions", label: "6. Frequently Asked Questions" },
+  { id: "contact-grievance", label: "7. Contact & Grievance" },
+];
+
+const FAQS = [
+  {
+    question: "What is Online Appointment?",
+    answer:
+      "It enables patients to request appointments with doctors through the official SRM Global Hospitals website.",
+  },
+  {
+    question: "Is an appointment mandatory?",
+    answer:
+      "Appointments are recommended to facilitate smoother patient flow and reduce waiting time.",
+  },
+  {
+    question: "Can I pay online?",
+    answer: "Where available, secure online payment options may be used.",
+  },
+  {
+    question: "How can I book an appointment?",
+    answer:
+      "Appointments can be requested online or through the hospital\u2019s official appointment desk.",
+  },
+  {
+    question: "What information is required?",
+    answer:
+      "Basic identification, contact information and patient details such as previous medical history may be required.",
+  },
+  {
+    question: "What are the benefits of online appointments?",
+    answer:
+      "Reduced waiting time, convenient scheduling and faster registration.",
+  },
+  {
+    question: "What if I do not receive confirmation?",
+    answer: "Please contact the hospital\u2019s appointment support team.",
+  },
+  {
+    question: "Can I cancel my appointment?",
+    answer: "Yes, subject to the hospital\u2019s cancellation policy.",
+  },
+  {
+    question: "Can I reschedule?",
+    answer: "Yes, subject to availability.",
+  },
+  {
+    question: "How is my information protected?",
+    answer:
+      "Appropriate administrative and technical safeguards are implemented to protect personal information.",
+  },
+  {
+    question: "Does the website provide medical advice?",
+    answer: "No. It provides general healthcare information only.",
+  },
+  {
+    question: "Who should I contact for support?",
+    answer:
+      "Please contact SRM Global Hospitals through the official contact details published on the website.",
+  },
 ];
 
 export default function PrivacyPolicyPage() {
@@ -48,453 +93,231 @@ export default function PrivacyPolicyPage() {
       />
       <LegalPageLayout
         title="Privacy Policy"
-        subtitle="Draft privacy notice explaining how SRM Global Hospitals collects, uses, protects, and manages visitor information and patient appointment enquiry data, aligned with India's Digital Personal Data Protection Act, 2023 (pending management and legal counsel sign-off)."
+        subtitle="Website Policies, Terms & Conditions and FAQs"
         currentPath="/privacy-policy"
         toc={TOC}
       >
-        <section id="overview" className="legal-section">
-          <h2>1. Overview &amp; Data Fiduciary Details</h2>
+        <section id="scope" className="legal-section">
+          <h2>1. Scope</h2>
           <p>
-            This draft Privacy Policy applies to the website operated for{" "}
-            <strong>{siteConfig.legalName}</strong> (Mahatma Gandhi Road,
-            Potheri, SRM Nagar, Kattankulathur, Tamil Nadu 603203, India). It has
-            been prepared from an audit of the existing website&apos;s forms,
-            integrations, and client-side behavior, and remains a draft subject
-            to formal legal review and approval by hospital management.
-          </p>
-          <p>
-            <span className="legal-placeholder">
-              [CONFIRMATION REQUIRED FROM HOSPITAL MANAGEMENT / LEGAL COUNSEL:
-              Confirm legal entity registration details (CIN / clinical
-              establishment registration), effective date, and applicable
-              commencement status of the Digital Personal Data Protection Act,
-              2023 and its Rules.]
-            </span>
+            This policy establishes the guidelines governing the online
+            appointment services, website usage and related digital services
+            offered by SRM Global Hospitals. It aims to provide a transparent
+            framework for patients and website users regarding appointments,
+            patient registration, online payments, cancellations, refunds,
+            privacy and acceptable use of the website.
           </p>
         </section>
 
-        <section id="data-distinction" className="legal-section">
-          <h2>
-            2. General Website Visitor Data vs. Sensitive Patient Information
-          </h2>
+        <section id="policy-statement" className="legal-section">
+          <h2>2. Policy Statement</h2>
           <p>
-            Because SRM Global Hospitals operates both a public informational
-            website and clinical care intake channels, we distinguish between
-            two categories of information:
-          </p>
-          <ul>
-            <li>
-              <strong>General Website Visitor Information:</strong> Technical
-              request headers handled by hosting infrastructure, device viewport
-              or browser metadata, your stored cookie consent selection, and
-              optional aggregated page performance telemetry (strictly only if
-              you opt into Analytics cookies). General browsing does not require
-              you to identify yourself or share health details.
-            </li>
-            <li>
-              <strong>
-                Patient, Appointment &amp; Health-Related Enquiry Information:
-              </strong>{" "}
-              Personal and health-context details that you voluntarily enter
-              into appointment booking forms, contact enquiry forms, specialty
-              or Centre of Excellence callback forms, or international patient
-              desk forms (for example, name, phone number, email address,
-              preferred specialty or doctor, preferred consultation date, and
-              optional query text).
-            </li>
-          </ul>
-          <div className="legal-callout">
-            <strong>Confidentiality Notice:</strong> Do not submit medical
-            emergencies, detailed diagnostic reports, prescriptions, or
-            sensitive clinical documents through general website enquiry fields
-            or external chat links. For emergencies, call{" "}
-            <a href={`tel:${siteConfig.contact.emergencyPhone}`}>
-              {siteConfig.contact.emergencyPhoneDisplay}
-            </a>{" "}
-            or visit the Emergency Department directly.
-          </div>
-        </section>
-
-        <section id="what-we-collect" className="legal-section">
-          <h2>3. Information Collected Through This Website</h2>
-          <p>
-            Based on the verified website codebase, personal information is
-            collected only when you intentionally submit a form or initiate a
-            direct communication channel:
-          </p>
-          <div className="legal-table-wrap">
-            <table className="legal-table">
-              <thead>
-                <tr>
-                  <th>Channel / Route</th>
-                  <th>Fields Collected</th>
-                  <th>Verified Technical Behavior</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>
-                    Book an Appointment (<code>/book-an-appointment/</code>)
-                  </td>
-                  <td>
-                    Name, email, speciality, optional doctor preference, phone,
-                    preferred appointment date
-                  </td>
-                  <td>
-                    Submits via HTTPS POST to{" "}
-                    <code>srmglobalhospitals.com/admin/front-end/save.php</code>{" "}
-                    only after unchecked privacy consent is ticked.
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    Contact Us Appointment Form (<code>/contact-us/</code>)
-                  </td>
-                  <td>
-                    Name, email, mobile number, specialty, preferred appointment
-                    date
-                  </td>
-                  <td>
-                    Submits via HTTPS POST to{" "}
-                    <code>srmglobalhospitals.com/admin/front-end/save.php</code>{" "}
-                    only after unchecked privacy consent is ticked.
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    Specialty &amp; Centre of Excellence Callback Forms (
-                    <code>/our-specialties/*</code>, <code>/centre-for-*</code>,{" "}
-                    <code>/institute-of-*</code>,{" "}
-                    <code>/pediatric-centre-of-excellence/</code>)
-                  </td>
-                  <td>
-                    Full name (or parent name), phone number, optional
-                    department/message, preferred date
-                  </td>
-                  <td>
-                    Currently displays client-side confirmation only.{" "}
-                    <span className="legal-placeholder">
-                      [CONFIRMATION REQUIRED FROM IT: Connect to approved backend
-                      API or confirm interim routing before go-live.]
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    International Patient Desk Form (
-                    <code>/international-hospital/</code>)
-                  </td>
-                  <td>
-                    Full name, country of origin, WhatsApp/phone, email,
-                    specialty, brief medical query
-                  </td>
-                  <td>
-                    Currently displays client-side confirmation only.{" "}
-                    <span className="legal-placeholder">
-                      [CONFIRMATION REQUIRED FROM IT: Connect to encrypted
-                      international desk intake endpoint before go-live.]
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    Careers Application Form (<code>/careers/doctors/</code>,{" "}
-                    <code>/careers/hospital-staff/</code>)
-                  </td>
-                  <td>
-                    Position, experience, full name, phone, email,
-                    qualification, current employer, optional CV file metadata
-                    and note
-                  </td>
-                  <td>
-                    Currently simulates local submission confirmation only.{" "}
-                    <span className="legal-placeholder">
-                      [CONFIRMATION REQUIRED FROM HR / IT: Confirm secure HR
-                      intake endpoint and CV storage workflow.]
-                    </span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p>
-            No online payment gateway, credit/debit card form, or Aadhaar/ID
-            upload form exists on this website.
+            SRM Global Hospitals is committed to providing a secure, efficient
+            and patient-friendly online experience. The hospital endeavours to
+            ensure that appointment booking, communication, digital services and
+            patient information are handled responsibly while maintaining
+            confidentiality and compliance with applicable laws.
           </p>
         </section>
 
-        <section id="purpose" className="legal-section">
-          <h2>4. Purpose &amp; Lawful Basis of Processing</h2>
+        <section id="online-appointment-policy" className="legal-section">
+          <h2>3. Online Appointment Policy</h2>
+
+          <h3>Appointment Booking</h3>
           <p>
-            Information collected via this website is limited to what is
-            necessary for the stated purpose:
+            Appointments may be requested through the official website. Existing
+            patients are encouraged to use their UHID (Unique Health
+            Identification number) wherever applicable to enable retrieval of
+            previous records. Successful appointment requests are acknowledged
+            through the registered communication details.
           </p>
-          <ul>
-            <li>
-              <strong>Outpatient Appointment &amp; Callback Coordination:</strong>{" "}
-              To contact you, confirm doctor availability, and coordinate
-              requested outpatient or specialty consultations.
-            </li>
-            <li>
-              <strong>International Patient Facilitation:</strong> To respond to
-              overseas treatment enquiries, share pre-admission estimates, and
-              coordinate travel or visa support letters when requested.
-            </li>
-            <li>
-              <strong>Recruitment &amp; Credential Review:</strong> To evaluate
-              medical or hospital staff applications submitted through the
-              Careers pages.
-            </li>
-            <li>
-              <strong>Website Operation &amp; Consent-Based Analytics:</strong>{" "}
-              To remember your cookie consent choice and, only if you opt in,
-              measure aggregated site performance without storing clinical data.
-            </li>
-          </ul>
+
+          <h3>Existing Patients</h3>
           <p>
-            Where consent is the basis of processing under the Digital Personal
-            Data Protection Act, 2023, consent checkboxes are kept unchecked by
-            default and are accompanied by notice of purpose and withdrawal
-            rights.
+            Patients with an existing UHID should use the same identifier for
+            future appointments to maintain continuity of care and ensure
+            accurate retrieval of previous records.
+          </p>
+
+          <h3>Appointment Confirmation</h3>
+          <p>
+            Appointment requests are subject to confirmation based on consultant
+            availability. The hospital may contact the patient if any change is
+            required.
+          </p>
+
+          <h3>Rescheduling</h3>
+          <p>
+            Appointments may be rescheduled before the scheduled consultation,
+            subject to consultant availability and the same would be duly
+            intimated to the patient. Requests received after the scheduled time
+            may not be accommodated.
+          </p>
+
+          <h3>Online Payments</h3>
+          <p>
+            Where online payment facilities are provided, transactions are
+            processed through secure payment gateway partners. Payment
+            information is processed directly by the gateway and is not stored
+            by SRM Global Hospitals.
+          </p>
+
+          <h3>Payment Security</h3>
+          <p>
+            While secure technologies are used, internet-based transactions
+            involve inherent risks. Users should ensure that payment details are
+            entered only through secure devices and trusted networks.
+          </p>
+
+          <h3>Cancellation &amp; Refund</h3>
+          <p>
+            Eligible cancellations may be considered in accordance with the
+            hospital&rsquo;s prevailing cancellation policy. Any eligible refund
+            will be processed through the original mode of payment within the
+            applicable processing timeline.
           </p>
         </section>
 
-        <section id="storage-security" className="legal-section">
-          <h2>5. Storage, Security &amp; Data Breach Practices</h2>
+        <section id="privacy-policy" className="legal-section">
+          <h2>4. Privacy Policy</h2>
+
+          <h3>Information Collected</h3>
           <p>
-            This website enforces HTTPS transport security headers (including
-            HSTS, Content Security Policy, <code>X-Content-Type-Options</code>,
-            and <code>Referrer-Policy</code>) in <code>next.config.ts</code> and
-            avoids passing personal or patient data in URL query parameters,
-            client browser logs, or public APIs.
+            The hospital may collect personal details, appointment information,
+            demographic information, health information such as previous medical
+            history, communication preferences, browser information, cookies and
+            technical logs. The Users shall duly provide all relevant
+            information, especially their previous medical history and shall
+            ensure the accuracy of the information.
           </p>
+
+          <h3>Purpose</h3>
           <p>
-            <span className="legal-placeholder">
-              [CONFIRMATION REQUIRED FROM HOSPITAL IT &amp; MANAGEMENT: Document
-              exact backend database/HIS hosting location in India, encryption
-              at rest, access controls, role-based permissions for{" "}
-              <code>save.php</code> / hospital CRM, any third-party security
-              audits, and the internal incident-response &amp; CERT-In / Data
-              Protection Board breach notification procedure.]
-            </span>
+            Information is used to process appointment requests, communicate with
+            patients, improve healthcare services, maintain operational records,
+            enhance website functionality and comply with applicable legal
+            requirements.
+          </p>
+
+          <h3>Information Sharing</h3>
+          <p>
+            Information may be shared only with authorized hospital personnel,
+            technology partners supporting hospital operations or statutory
+            authorities where required by law.
+          </p>
+
+          <h3>Cookies</h3>
+          <p>
+            Cookies and analytics tools may be used to improve website
+            performance, understand visitor behaviour and enhance user
+            experience.
+          </p>
+
+          <h3>Security</h3>
+          <p>
+            Administrative, technical and physical safeguards are implemented to
+            protect patient information from unauthorized access, misuse or
+            disclosure.
+          </p>
+
+          <h3>Retention</h3>
+          <p>
+            Information is retained only for as long as reasonably necessary for
+            healthcare, operational and regulatory purposes.
+          </p>
+
+          <h3>Policy Updates</h3>
+          <p>
+            The hospital reserves the right to modify this policy periodically.
           </p>
         </section>
 
-        <section id="third-parties" className="legal-section">
-          <h2>6. Third-Party Service Providers &amp; External Portals</h2>
+        <section id="terms-and-conditions" className="legal-section">
+          <h2>5. Terms &amp; Conditions</h2>
+
+          <h3>Conditions of Use</h3>
           <p>
-            An audit of the live codebase identified the following external
-            integrations and outbound services:
+            Users must be at least 18 years of age. Parent or legal guardian
+            shall use the website on behalf of the children where applicable.
+            The website shall be used only for lawful purposes.
           </p>
-          <ul>
-            <li>
-              <strong>Vercel Hosting &amp; Vercel Web Analytics:</strong>{" "}
-              Website hosting and optional aggregated traffic telemetry (
-              <code>@vercel/analytics/react</code>), which is disabled by default
-              and loads only if you opt into Analytics cookies.
-            </li>
-            <li>
-              <strong>
-                Legacy Appointment Endpoint (
-                <code>srmglobalhospitals.com/admin/front-end/save.php</code>):
-              </strong>{" "}
-              Receives form submissions from the main appointment and contact
-              forms.{" "}
-              <span className="legal-placeholder">
-                [CONFIRMATION REQUIRED FROM IT: Confirm ownership, server
-                location, and retention controls for this endpoint.]
-              </span>
-            </li>
-            <li>
-              <strong>External Online Registration Portal:</strong> Header
-              links route to{" "}
-              <code>
-                srmglobalhospital.srmist.edu.in/docapponline/DocApp/tLoginAuth.html
-              </code>{" "}
-              when clicked, which is governed by that portal&apos;s security and
-              hospital intake controls.
-            </li>
-            <li>
-              <strong>Google Maps &amp; YouTube Embeds (Consent-Gated):</strong>{" "}
-              Interactive maps on Contact Us and YouTube patient testimonial
-              videos (<code>youtube-nocookie.com</code>) are blocked before
-              Third-Party Embed consent is granted.
-            </li>
-            <li>
-              <strong>WhatsApp Click-to-Chat &amp; Partner Links:</strong>{" "}
-              Clicking WhatsApp links (<code>wa.me</code> /{" "}
-              <code>api.whatsapp.com</code>) or external links such as{" "}
-              <code>srmrehab.com</code> takes you outside this website to
-              third-party platforms governed by their own privacy policies.
-            </li>
-            <li>
-              <strong>Other Hospital Processors:</strong>{" "}
-              <span className="legal-placeholder">
-                [CONFIRMATION REQUIRED FROM HOSPITAL MANAGEMENT: List any email
-                relays, SMS/WhatsApp Business API providers, cloud storage, or
-                HIS/EMR vendors processing website enquiries.]
-              </span>
-            </li>
-          </ul>
+
+          <h3>Medical Disclaimer</h3>
+          <p>
+            Information published on the website is for informational purposes
+            only and should not replace professional medical consultation,
+            diagnosis or treatment. During emergencies, users should immediately
+            contact emergency services or visit the nearest emergency
+            department.
+          </p>
+
+          <h3>User Responsibilities</h3>
+          <p>
+            Users are responsible for providing accurate information,
+            safeguarding login credentials and maintaining copies of important
+            medical records where required.
+          </p>
+
+          <h3>Feedback</h3>
+          <p>
+            The hospital may invite feedback regarding services. Submission of
+            feedback is voluntary and may be moderated.
+          </p>
+
+          <h3>Third Party Services</h3>
+          <p>
+            The website may integrate external services such as payment gateways
+            or maps. Their use may also be subject to the policies of those
+            service providers.
+          </p>
+
+          <h3>Content Ownership</h3>
+          <p>
+            All website content including text, graphics, logos, icons, images
+            and software is the intellectual property of SRM Global Hospitals
+            unless otherwise stated. Unauthorized reproduction or commercial use
+            is strictly prohibited and any violation may lead to legal
+            repurcussions.
+          </p>
+
+          <h3>Limitation of Liability</h3>
+          <p>
+            Although reasonable efforts are taken to maintain accurate
+            information and website availability, SRM Global Hospitals does not
+            guarantee uninterrupted access or error-free operation of the
+            website.
+          </p>
+
+          <h3>Termination</h3>
+          <p>
+            The hospital may suspend or terminate access where there is misuse of
+            the website, fraudulent activity, breach of these terms or any
+            activity prejudicial to the interests of the hospital.
+          </p>
+
+          <h3>Governing Law</h3>
+          <p>These terms shall be governed by the applicable laws of India.</p>
         </section>
 
-        <section id="sharing" className="legal-section">
-          <h2>7. Data Sharing &amp; Disclosure Practices</h2>
-          <p>
-            SRM Global Hospitals does not sell personal or patient information.
-            Enquiry details may be shared internally with authorized hospital
-            scheduling, clinical coordination, international desk, insurance/TPA
-            facilitation, or HR personnel strictly on a need-to-know basis, or
-            disclosed where required by Indian law, court order, or statutory
-            health authority.
-          </p>
-        </section>
-
-        <section id="cookies" className="legal-section">
-          <h2>8. Cookies &amp; Tracking Technologies</h2>
-          <p>
-            Essential first-party storage (<code>srm_cookie_consent</code>) is
-            used solely to remember your privacy preference. Non-essential
-            analytics and third-party embeds never load before consent. Full
-            details are set out in our{" "}
-            <Link href={"/cookie-policy" as Route}>Cookie Policy</Link>.
-          </p>
-        </section>
-
-        <section id="retention" className="legal-section">
-          <h2>9. Data Retention Practices</h2>
-          <p>
-            Personal information should be retained only for as long as needed to
-            fulfill the purpose for which it was collected or as mandated by
-            applicable Indian healthcare and statutory record-keeping laws.
-          </p>
-          <p>
-            <span className="legal-placeholder">
-              [CONFIRMATION REQUIRED FROM HOSPITAL MANAGEMENT &amp; LEGAL
-              COUNSEL: Specify exact retention schedules for unconfirmed web
-              appointment enquiries, international patient enquiries, career
-              applications/CVs, and confirmed clinical/medical records in line
-              with Indian clinical establishment regulations.]
-            </span>
-          </p>
-        </section>
-
-        <section id="dpdp-rights" className="legal-section">
-          <h2>10. Your Rights Under India&apos;s DPDP Act, 2023</h2>
-          <p>
-            Subject to applicable provisions and commencement of the Digital
-            Personal Data Protection Act, 2023 (and rules notified thereunder,
-            to be verified with legal counsel), individuals (Data Principals)
-            generally have the right to:
-          </p>
-          <ul>
-            <li>
-              <strong>Access Information:</strong> Obtain confirmation and a
-              summary of personal data processed and sharing identities where
-              applicable under law.
-            </li>
-            <li>
-              <strong>Correction, Completion &amp; Updating:</strong> Request
-              correction of inaccurate or incomplete contact or booking details.
-            </li>
-            <li>
-              <strong>Erasure / Deletion:</strong> Request deletion of personal
-              data where consent is withdrawn or the specified purpose is no
-              longer served, unless retention is required by Indian law
-              (including clinical record retention obligations).
-            </li>
-            <li>
-              <strong>Withdraw Consent:</strong> Withdraw consent at any time
-              with as much ease as it was given; withdrawal does not affect
-              prior lawful processing or statutory obligations.
-            </li>
-            <li>
-              <strong>Grievance Redressal &amp; Nomination:</strong> Escalate
-              unresolved privacy concerns and nominate another person to
-              exercise rights in accordance with applicable rules.
-            </li>
-          </ul>
-
-          <PrivacyRightsHelper />
-        </section>
-
-        <section id="children" className="legal-section">
-          <h2>11. Children&apos;s Personal Data &amp; Parental Consent</h2>
-          <p>
-            Under the DPDP Act, 2023, processing the personal data of a child
-            (an individual under 18 years of age) requires verifiable consent of
-            the parent or lawful guardian, and prohibits tracking, behavioral
-            monitoring, or targeted advertising directed at children.
-          </p>
-          <ul>
-            <li>
-              All appointment, paediatric (including{" "}
-              <Link href={"/pediatric-centre-of-excellence" as Route}>
-                Pediatric Centre of Excellence
-              </Link>{" "}
-              and paediatric specialty pages), and enquiry forms require a
-              parent or lawful guardian to submit and provide consent for a
-              minor&apos;s data.
-            </li>
-            <li>
-              This website does not deploy behavioral advertising or tracking
-              targeting children.
-            </li>
-            <li>
-              <span className="legal-placeholder">
-                [CONFIRMATION REQUIRED FROM HOSPITAL MANAGEMENT &amp; LEGAL
-                COUNSEL: Confirm verifiable parental consent verification flow
-                during registration/admission for paediatric patients.]
-              </span>
-            </li>
-          </ul>
-        </section>
-
-        <section id="patient-stories" className="legal-section">
-          <h2>12. Patient Testimonials, Photos &amp; Clinical Images</h2>
-          <p>
-            Patient stories, quotes, photographs, and video testimonials
-            published on this website require explicit prior written
-            authorization from the patient (or parent/lawful guardian where
-            applicable).{" "}
-            <span className="legal-placeholder">
-              [CONFIRMATION REQUIRED FROM HOSPITAL MANAGEMENT: Confirm archived
-              written patient consent forms are maintained for all published
-              testimonials, clinical images, and videos.]
-            </span>
-          </p>
+        <section id="frequently-asked-questions" className="legal-section">
+          <h2>6. Frequently Asked Questions</h2>
+          {FAQS.map((item) => (
+            <div key={item.question}>
+              <h3>{item.question}</h3>
+              <p>{item.answer}</p>
+            </div>
+          ))}
         </section>
 
         <section id="contact-grievance" className="legal-section">
-          <h2>13. Privacy Enquiries &amp; Grievance Contact Mechanism</h2>
+          <h2>7. Contact &amp; Grievance</h2>
           <p>
-            For questions about this draft policy, consent withdrawal, or
-            access/correction/deletion requests, please contact:
+            For queries relating to appointments, privacy, website usage or
+            grievances, users may contact SRM Global Hospitals through the
+            official contact details available on the hospital website. The
+            hospital will make reasonable efforts to respond within an
+            appropriate timeframe.
           </p>
-          <div className="legal-callout">
-            <strong>{siteConfig.legalName}</strong>
-            <br />
-            Mahatma Gandhi Road, Potheri, SRM Nagar, Kattankulathur, Tamil Nadu
-            603203, India
-            <br />
-            Email:{" "}
-            <a href={`mailto:${siteConfig.contact.email}`}>
-              {siteConfig.contact.email}
-            </a>
-            <br />
-            Phone:{" "}
-            <a href={`tel:${siteConfig.contact.emergencyPhone}`}>
-              {siteConfig.contact.emergencyPhoneDisplay}
-            </a>
-            <br />
-            <br />
-            <span className="legal-placeholder">
-              [CONFIRMATION REQUIRED FROM HOSPITAL MANAGEMENT: Insert name,
-              designation, dedicated email, and contact address of the
-              appointed Grievance Officer / Data Protection contact before
-              publication.]
-            </span>
-          </div>
         </section>
       </LegalPageLayout>
     </>

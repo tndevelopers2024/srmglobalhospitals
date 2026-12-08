@@ -139,7 +139,7 @@ export default function PrivacyRightsHelper() {
             type="submit"
             className="srm-cookie-btn srm-cookie-btn-primary"
           >
-            Generate Request Draft
+            Prepare Request Message
           </button>
           {mailtoHref && (
             <a

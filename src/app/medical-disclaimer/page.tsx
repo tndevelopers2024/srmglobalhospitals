@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/site";
 import { LegalPageLayout, type LegalTocItem } from "@/components/compliance";
 
 export const metadata = createMetadata({
-  title: "Medical Disclaimer (Draft)",
+  title: "Medical Disclaimer",
   description:
     "Medical disclaimer for SRM Global Hospitals educational health content, specialty pages, patient stories, emergency guidance, and treatment outcome limitations.",
   path: "/medical-disclaimer",
@@ -101,13 +101,7 @@ export default function MedicalDisclaimerPage() {
             Any historical case counts, departmental metrics, or media coverage
             referenced on the site reflect past institutional activity or third
             party news reports and do not predict or guarantee outcomes for any
-            individual patient.{" "}
-            <span className="legal-placeholder">
-              [CONFIRMATION REQUIRED FROM HOSPITAL CLINICAL GOVERNANCE &amp;
-              LEGAL COUNSEL: Verify all specialty statistics, success rates, and
-              clinical claims across pages for compliance with Indian medical
-              advertising norms.]
-            </span>
+            individual patient.
           </p>
         </section>
 

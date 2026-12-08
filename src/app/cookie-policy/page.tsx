@@ -12,9 +12,9 @@ import {
 } from "@/components/compliance";
 
 export const metadata = createMetadata({
-  title: "Cookie Policy (Draft)",
+  title: "Cookie Policy",
   description:
-    "Draft Cookie Policy detailing essential cookies, consent-gated analytics, third-party map and video embeds, retention periods, and preference management for SRM Global Hospitals.",
+    "Cookie Policy detailing essential cookies, consent-gated analytics, third-party map and video embeds, retention periods, and preference management for SRM Global Hospitals.",
   path: "/cookie-policy",
 });
 
@@ -41,7 +41,7 @@ export default function CookiePolicyPage() {
       />
       <LegalPageLayout
         title="Cookie Policy"
-        subtitle="Draft cookie and tracking notice explaining essential storage, consent-gated Vercel Web Analytics, third-party embeds, and how you can accept, reject, or withdraw consent at any time."
+        subtitle="Cookie and tracking notice explaining essential browser storage, consent-gated analytics, third-party embeds, and how you can accept, reject, or withdraw consent at any time."
         currentPath="/cookie-policy"
         toc={TOC}
       >
@@ -88,8 +88,8 @@ export default function CookiePolicyPage() {
               </strong>{" "}
               This website does <strong>not</strong> currently load Google Ads,
               Meta Pixel, or third-party advertising trackers. This category
-              remains disabled by default and is included solely for transparent
-              future governance if approved by management.
+              remains disabled by default for transparent user preference
+              control.
             </li>
             <li>
               <strong>
@@ -138,11 +138,8 @@ export default function CookiePolicyPage() {
                     vitals measurement when opted in.
                   </td>
                   <td>
-                    Loaded only after consent.{" "}
-                    <span className="legal-placeholder">
-                      [CONFIRMATION REQUIRED: Verify Vercel Analytics plan
-                      retention settings with IT.]
-                    </span>
+                    Loaded only after consent is granted and governed by the
+                    analytics service configuration.
                   </td>
                 </tr>
                 <tr>
